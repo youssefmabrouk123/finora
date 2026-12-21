@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finora — budget Android</title>
+<meta name="claude:search" content="Download page for Finora, an offline budget app for Android. A live demo at the top lets visitors move sliders for income, fixed costs and savings and watch the app's home screen update; below are a receipt-scan demo, a privacy section, real app screens, install steps with file details, and common questions. App landing page, APK download page, product site.">
+<meta name="description" content="Finora vous dit chaque jour combien vous pouvez encore dépenser. Charges fixes, épargne, scan de tickets. Sans compte, sans Internet. Android 8 ou plus.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-800.woff2) format("woff2");font-weight:800 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0d0d0d,#f3f3f3);--soft:light-dark(#5c5c5c,#a6a6a6);--card:light-dark(#f4f4f2,#1a1a1a);--line:light-dark(#e6e6e3,#2a2a2a);
+  --dark:#0d0d0d;--lime:#ddf58b;--yel:#fff0a6;--lav:#dcd6f7;--pink:#f9d0d9;--sky:#d3e6f8;--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.s-big,.sl output,.fld b,.file dd,.s-duo b,.ver,.rl b{font-feature-settings:"tnum" 1}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.035em}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+html:lang(fr) .en,html:lang(en) .fr{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--dark);color:#fff;text-decoration:none;border-radius:999px;padding:0 26px 0 20px;min-height:60px;font-weight:700;font-size:17px;transition:transform .25s var(--out)}
+.dl:active{transform:scale(.97)}.dl svg{width:26px;height:26px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- en-tête + démo ---------- */
+.hero{background:var(--yel);color:#0d0d0d;overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.brand svg{width:36px;height:36px}
+.bar nav{display:flex;gap:2px}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+.bar nav a:hover{background:rgba(0,0,0,.06)}
+.lg{min-height:44px;min-width:48px;border:0;border-radius:999px;background:rgba(255,255,255,.7);font-weight:700;font-size:14px;color:#0d0d0d}
+.hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:24px 0 72px}
+.hero h1{font-size:clamp(40px,5vw,62px);font-weight:900}
+.lead{font-size:clamp(18px,1.9vw,20px);color:#383838;max-width:34ch;margin:20px 0 30px}
+.meta{font-size:14px;color:#4a4a4a;margin:12px 0 0 4px}
+.dev{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14px;font-weight:600;background:rgba(255,255,255,.6);border-radius:999px;padding:7px 14px 7px 8px}
+.dev[hidden]{display:none}
+.dev i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.qrc{display:flex;align-items:center;gap:16px;margin-top:34px;max-width:360px}
+.qrc .qr{width:92px;height:92px;background:#fff;border-radius:14px;padding:9px;flex:none}
+.qrc p{margin:0;font-size:14px;line-height:1.45;color:#3a3a3a}.qrc b{display:block;color:#0d0d0d;font-size:15px}
+/* la démo : un téléphone dont l'écran d'accueil est recalculé en direct */
+.demo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+.ph{width:100%;max-width:300px;border-radius:44px;background:#0d0d0d;padding:10px;box-shadow:0 40px 80px -24px rgba(80,60,0,.5);justify-self:center}
+.scr{border-radius:35px;overflow:hidden;background:#fff;aspect-ratio:390/780;display:flex;flex-direction:column;color:#0d0d0d}
+.s-top{background:#0d0d0d;color:#fff;padding:18px 16px 30px}
+.s-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.s-logo{width:26px;height:26px;border-radius:8px;background:#1d1d1d;display:grid;place-items:center}
+.s-pill{font-size:11.5px;font-weight:700;border:1px solid #2c2c2c;border-radius:999px;padding:5px 12px}
+.s-lab{font-size:12px;color:#bdbdbd}
+.s-big{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:2px 0}
+.s-big small{font-size:.42em;color:#8a8a8a;font-weight:700;letter-spacing:0;margin-left:2px}
+.s-big.neg{color:#ff9e9e}
+.s-sub{font-size:11.5px;color:#bdbdbd}
+.s-track{height:6px;border-radius:3px;background:#2b2b2b;overflow:hidden;margin:12px 0 8px}
+.s-track i{display:block;height:100%;width:100%;background:var(--lime);border-radius:3px;transform-origin:0 50%;transition:transform .5s var(--out)}
+.s-track.neg i{background:#ff9e9e}
+.s-day{display:flex;justify-content:space-between;font-size:11.5px;color:#e8e8e8}
+.s-sheet{background:#fff;border-radius:20px 20px 0 0;margin-top:-16px;padding:14px 12px;flex:1;display:flex;flex-direction:column;gap:9px}
+.s-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s-duo>div{border-radius:16px;padding:11px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end}
+.s-duo b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.s-duo span{font-size:10.5px;line-height:1.3;color:#333}
+.s-goal{background:#f4f4f2;border-radius:16px;padding:11px 12px;font-size:11.5px;display:flex;justify-content:space-between;gap:8px}
+.s-goal b{font-weight:700}
+.rl{display:grid;gap:6px}.rl div{display:flex;align-items:center;gap:8px;background:#f4f4f2;border-radius:12px;padding:7px 9px;font-size:11px}
+.rl i{width:22px;height:22px;border-radius:7px;flex:none}.rl span{flex:1;font-weight:600}.rl b{font-weight:800}
+.s-nav{margin-top:auto;background:#0d0d0d;border-radius:16px 16px 0 0;height:42px;margin-inline:-12px;margin-bottom:-14px;position:relative}
+.s-nav::after{content:"";position:absolute;left:50%;top:-14px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px #fff}
+.ctl{background:#fff;border-radius:28px;padding:22px 20px;box-shadow:0 24px 50px -30px rgba(80,60,0,.45)}
+.ctl h2{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.ctl>p{margin:0 0 14px;font-size:14px;color:#555}
+.sl{display:block;padding:10px 0}
+.sl .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:600}
+.sl .t output{font-weight:800;font-size:17px;white-space:nowrap}
+.sl .hint{display:block;font-size:12.5px;font-weight:400;color:#6b6b6b}
+.sl input{width:100%;margin:10px 0 0;accent-color:#0d0d0d;height:28px}
+.ctl .note{font-size:12.5px;color:#6b6b6b;margin:8px 0 0}
+@media(max-width:1000px){.demo{grid-template-columns:minmax(0,1fr);gap:14px}.demo>.ph{max-width:420px;width:100%;border-radius:32px;padding:8px}
+  .demo .scr{aspect-ratio:auto;border-radius:25px}.demo .s-top{padding-bottom:22px}.demo .s-sheet{margin-top:-12px;padding:10px}.demo .s-duo,.demo .rl,.demo .s-nav{display:none}
+  .ctl{max-width:420px;width:100%;justify-self:center}}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:48px}.bar nav,.qrc{display:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="20" fill="#0d0d0d"/><g transform="translate(-18 -19)" fill="none" stroke="#ddf58b" stroke-width="10" stroke-linecap="round"><path d="M40 74V46a10 10 0 0 1 10-10h18M40 56h15"/><circle cx="67.5" cy="56" r="6" fill="#fff0a6" stroke="none"/></g></svg>Finora</a>
+      <nav><a href="#scan"><span class="fr">Scan de tickets</span><span class="en">Receipt scan</span></a><a href="#prive"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a><a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a></nav>
+      <button class="lg" id="lg" type="button" aria-label="Language / Langue">EN</button>
+    </div>
+    <div class="hg">
+      <div>
+        <h1><span class="fr">Combien pouvez-vous dépenser aujourd'hui&nbsp;?</span><span class="en">How much can you spend today?</span></h1>
+        <p class="lead"><span class="fr">Finora vous le dit chaque jour, une fois vos charges fixes et votre épargne mises de côté. Tout reste sur votre téléphone&nbsp;: pas de compte, pas d'Internet.</span><span class="en">Finora tells you every day, once your fixed costs and savings are set aside. Everything stays on your phone: no account, no internet.</span></p>
+        <a class="dl" href="https://github.com/youssefmabrouk123/finora/releases/latest/download/Finora.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ddf58b" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.2c-1.77 0-3.43.37-4.91.95L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48C3.2 11.2 1.03 14.39.7 18h22.6c-.33-3.61-2.5-6.8-5.7-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="fr">Télécharger pour Android</span><span class="en">Download for Android</span></a>
+        <p class="meta"><span class="fr">Gratuit · Android 8 ou plus · </span><span class="en">Free · Android 8 or later · </span><span class="ver">v1.18 · 23 Mo</span></p>
+        <p class="dev" id="dev" hidden></p>
+        <div class="qrc">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr" role="img" aria-label="QR code"><path class="qrline" stroke="#0d0d0d" d="M0 0.5h7m2 0h1m1 0h4m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h7m-37 1h1m5 0h1m3 0h2m1 0h4m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m3 0h1m2 0h4m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h4m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m6 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h3m3 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h2m1 0h4m2 0h1m1 0h1m1 0h2m3 0h1m-29 1h1m1 0h5m2 0h2m3 0h4m1 0h1m4 0h2m2 0h1m1 0h5m-33 1h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-31 1h6m2 0h6m1 0h1m1 0h1m2 0h7m1 0h4m-35 1h4m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h4m1 0h1m4 0h1m-37 1h3m1 0h3m1 0h2m2 0h2m1 0h4m3 0h2m1 0h3m1 0h2m1 0h5m-37 1h5m3 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m5 0h1m3 0h1m-33 1h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h3m2 0h4m1 0h2m-35 1h2m6 0h2m1 0h1m2 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h2m2 0h1m-36 1h1m5 0h1m2 0h2m3 0h1m2 0h1m3 0h2m1 0h4m2 0h1m1 0h1m1 0h2m-34 1h2m5 0h3m1 0h4m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-36 1h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h2m2 0h2m1 0h1m1 0h2m3 0h2m2 0h2m-37 1h1m2 0h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h2m3 0h5m5 0h1m-37 1h2m3 0h6m1 0h3m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m-35 1h3m1 0h2m3 0h2m1 0h1m1 0h1m1 0h6m1 0h1m4 0h2m3 0h1m-34 1h2m3 0h3m1 0h3m2 0h2m1 0h2m1 0h1m1 0h1m3 0h4m1 0h3m2 0h1m-36 1h4m2 0h1m3 0h1m1 0h2m1 0h1m2 0h3m5 0h3m1 0h2m2 0h2m-33 1h1m1 0h2m2 0h1m5 0h1m1 0h3m1 0h1m1 0h9m1 0h1m1 0h1m-37 1h2m1 0h1m3 0h4m1 0h1m1 0h2m1 0h5m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m-35 1h1m2 0h2m1 0h2m3 0h1m2 0h4m2 0h2m2 0h8m1 0h1m1 0h2m-37 1h1m2 0h1m3 0h2m1 0h1m1 0h4m3 0h5m2 0h2m2 0h1m4 0h1m-36 1h1m1 0h1m1 0h3m2 0h1m3 0h3m1 0h1m1 0h1m2 0h2m1 0h11m-28 1h3m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m1 0h1m3 0h2m-34 1h7m2 0h1m2 0h1m2 0h2m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h3m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h1m3 0h11m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h4m2 0h1m9 0h2m6 0h2m-37 1h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h4m1 0h1m2 0h4m2 0h1m3 0h1m-37 1h7m1 0h1m2 0h3m3 0h1m1 0h2m1 0h1m1 0h3m3 0h1m1 0h5"/></svg>
+          <p><b class="fr">Vous êtes sur ordinateur&nbsp;?</b><b class="en">On a computer?</b><span class="fr">Scannez ce code avec votre téléphone Android pour télécharger Finora directement dessus.</span><span class="en">Scan this code with your Android phone to download Finora straight onto it.</span></p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="ph" aria-label="Écran d'accueil de Finora, mis à jour par les curseurs">
+          <div class="scr">
+            <div class="s-top">
+              <div class="s-row"><span class="s-logo"><svg viewBox="0 0 72 72" width="18" height="18" aria-hidden="true"><g transform="translate(-18 -19)" fill="none" stroke="#ddf58b" stroke-width="10" stroke-linecap="round"><path d="M40 74V46a10 10 0 0 1 10-10h18M40 56h15"/></g></svg></span><span class="s-pill" id="d-month"></span></div>
+              <div class="s-lab" id="d-lab"></div>
+              <div class="s-big" id="d-big"></div>
+              <div class="s-sub" id="d-sub"></div>
+              <div class="s-track" id="d-track"><i id="d-bar"></i></div>
+              <div class="s-day"><span id="d-day"></span><span id="d-pct"></span></div>
+            </div>
+            <div class="s-sheet">
+              <div class="s-goal"><b><span class="fr">Objectif d'épargne</span><span class="en">Savings goal</span></b><span id="d-goal"></span></div>
+              <div class="s-duo">
+                <div style="background:var(--lime)"><b id="d-spent"></b><span id="d-spentl"></span></div>
+                <div style="background:var(--lav)"><b id="d-save"></b><span><span class="fr">mis de côté ce mois</span><span class="en">set aside this month</span></span></div>
+              </div>
+              <div class="rl"><div><i style="background:#ffd9c2"></i><span>Café</span><b>−9,5 DT</b></div><div><i style="background:var(--lime)"></i><span>Carrefour</span><b>−26,6 DT</b></div></div>
+              <div class="s-nav"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctl">
+          <h2><span class="fr">Essayez avec vos chiffres</span><span class="en">Try it with your numbers</span></h2>
+          <p><span class="fr">L'écran à côté se calcule comme dans l'appli.</span><span class="en">The screen next to this is worked out just like in the app.</span></p>
+          <label class="sl" for="v-inc"><span class="t"><span><span class="fr">Revenu du mois</span><span class="en">Monthly income</span></span><output id="o-inc"></output></span><input id="v-inc" type="range" min="400" max="6000" step="50" value="1800"></label>
+          <label class="sl" for="v-fix"><span class="t"><span><span class="fr">Charges fixes</span><span class="en">Fixed costs</span><small class="hint"><span class="fr">loyer, factures, abonnements</span><span class="en">rent, bills, subscriptions</span></small></span><output id="o-fix"></output></span><input id="v-fix" type="range" min="0" max="3000" step="25" value="650"></label>
+          <label class="sl" for="v-sav"><span class="t"><span><span class="fr">Épargne visée</span><span class="en">Savings goal</span></span><output id="o-sav"></output></span><input id="v-sav" type="range" min="0" max="2000" step="25" value="200"></label>
+          <p class="note"><span class="fr">Exemple avec 320 DT déjà dépensés ce mois-ci. Rien de ce que vous réglez ici n'est enregistré.</span><span class="en">Example with 320 DT already spent this month. Nothing you set here is saved.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+/* ---------- scan de ticket ---------- */
+.scan{padding:104px 0 96px}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.scan h2,.sec h2{font-size:clamp(34px,4.4vw,52px);font-weight:900}
+.scan .txt p,.sec .intro{color:var(--soft);font-size:18px;max-width:40ch;margin:18px 0 0}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;font-weight:500}
+.facts li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.stage{background:var(--lav);border-radius:36px;padding:34px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;color:#0d0d0d}
+.rcpt{position:relative;background:#fbfaf6;border-radius:6px;padding:18px 16px 26px;font:13px/1.55 ui-monospace,"Courier New",monospace;color:#2a2a2a;box-shadow:0 18px 40px -20px rgba(40,30,90,.5);transform:rotate(-2deg);overflow:hidden}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:radial-gradient(circle at 6px 10px,var(--lav) 6px,transparent 6.5px) 0 0/12px 10px repeat-x}
+.rcpt .c{text-align:center;font-weight:700;font-size:15px}
+.rcpt .r{display:flex;justify-content:space-between;gap:8px}
+.rcpt .tt{font-weight:700;font-size:15px;border-top:1px dashed #9a9a9a;margin-top:6px;padding-top:6px}
+.beam{position:absolute;left:0;right:0;top:0;height:3px;background:#7ad300;box-shadow:0 0 16px 6px rgba(160,230,40,.6);opacity:0}
+.stage.run .beam{animation:beam 1.5s var(--out) forwards}
+@keyframes beam{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.rs{background:#fff;border-radius:22px;padding:16px;display:grid;gap:8px}
+.rs h3{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
+.fld{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 10px;border-radius:12px;background:#f4f4f2}
+.fld span{color:#666}.fld b{font-weight:700;opacity:0;transform:translateX(8px);transition:opacity .35s,transform .45s var(--out)}
+.fld.on{background:#eef9c9}.fld.on b{opacity:1;transform:none}
+.fld.big b{font-size:18px;font-weight:800}
+.again{justify-self:start;border:0;border-radius:999px;background:#0d0d0d;color:#fff;font-weight:700;font-size:14px;min-height:44px;padding:0 18px;margin-top:4px}
+@media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr);gap:36px}.scan{padding:72px 0}}
+@media(max-width:480px){.stage{grid-template-columns:minmax(0,1fr);padding:26px 18px}.rcpt{transform:none}}
+</style>
+<section class="scan" id="scan">
+  <div class="wrap twocol">
+    <div class="txt">
+      <h2><span class="fr">Une photo du ticket, c'est noté.</span><span class="en">One photo of the receipt, and it's saved.</span></h2>
+      <p><span class="fr">Le téléphone recadre le ticket, lit le total, la date et le magasin, et choisit la catégorie. Corrigez-le une fois&nbsp;: il s'en souvient au prochain ticket du même magasin.</span><span class="en">The phone crops the receipt, reads the total, date and shop, and picks the category. Correct it once: it remembers for the next receipt from that shop.</span></p>
+      <ul class="facts">
+        <li><span class="fr">Montants tunisiens à 3 décimales</span><span class="en">Tunisian amounts with 3 decimals</span></li>
+        <li><span class="fr">Lecture faite sur le téléphone, jamais envoyée</span><span class="en">Read on the phone, never sent anywhere</span></li>
+        <li><span class="fr">Ticket long&nbsp;? Ajoutez une deuxième photo</span><span class="en">Long receipt? Add a second photo</span></li>
+      </ul>
+    </div>
+    <div class="stage" id="stage">
+      <div class="rcpt" aria-hidden="true">
+        <div class="beam"></div>
+        <div class="c">CARREFOUR MARKET</div>
+        <div class="c" style="font-weight:400;font-size:12px">La Marsa · 21/12/2026 18:42</div><br>
+        <div class="r"><span>LAIT DELICE 1L</span><span>1.450</span></div>
+        <div class="r"><span>PAIN DE MIE</span><span>2.200</span></div>
+        <div class="r"><span>YAOURT X4</span><span>3.960</span></div>
+        <div class="r"><span>POMMES 1KG</span><span>4.800</span></div>
+        <div class="r"><span>CAFE 250G</span><span>9.900</span></div>
+        <div class="r"><span>EAU 6X1.5L</span><span>4.290</span></div>
+        <div class="r tt"><span>TOTAL TTC</span><span>26.600</span></div>
+        <div class="r"><span>ESPECES</span><span>30.000</span></div>
+        <div class="r"><span>RENDU</span><span>3.400</span></div>
+      </div>
+      <div class="rs" aria-live="polite">
+        <h3><span class="fr">Rempli pour vous</span><span class="en">Filled in for you</span></h3>
+        <div class="fld"><span><span class="fr">Magasin</span><span class="en">Shop</span></span><b>Carrefour</b></div>
+        <div class="fld"><span>Date</span><b><span class="fr">21 déc.</span><span class="en">Dec 21</span></b></div>
+        <div class="fld big"><span>Total</span><b>26,600 DT</b></div>
+        <div class="fld"><span><span class="fr">Catégorie</span><span class="en">Category</span></span><b><span class="fr">Courses</span><span class="en">Groceries</span></b></div>
+        <button class="again" id="again" type="button"><span class="fr">Scanner ce ticket</span><span class="en">Scan this receipt</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- confidentialité ---------- */
+.priv{background:var(--dark);color:#f3f3f3;padding:100px 0}
+.priv h2{font-size:clamp(34px,4.8vw,58px);font-weight:900;max-width:15ch}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid #2a2a2a}
+.plist div{padding:28px 28px 0 0}
+.plist div+div{padding-left:28px;border-left:1px solid #2a2a2a}
+.plist svg{width:30px;height:30px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.plist h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.plist p{margin:0;color:#a6a6a6;font-size:16px}
+@media(max-width:860px){.priv{padding:72px 0}.plist{grid-template-columns:minmax(0,1fr)}.plist div,.plist div+div{padding:24px 0;border-left:0;border-bottom:1px solid #2a2a2a}}
+</style>
+<section class="priv" id="prive">
+  <div class="wrap">
+    <h2><span class="fr">Vos chiffres ne quittent jamais votre téléphone.</span><span class="en">Your numbers never leave your phone.</span></h2>
+    <div class="plist">
+      <div><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01M3 3l18 18"/></svg>
+        <h3><span class="fr">Pas d'accès à Internet</span><span class="en">No internet access</span></h3>
+        <p><span class="fr">Finora ne demande pas l'autorisation d'aller sur Internet. Rien ne peut partir, même par erreur.</span><span class="en">Finora doesn't ask for internet permission. Nothing can leave, even by mistake.</span></p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg>
+        <h3><span class="fr">Code ou empreinte</span><span class="en">Code or fingerprint</span></h3>
+        <p><span class="fr">L'appli se reverrouille 30 secondes après l'avoir quittée et masque son contenu dans les captures d'écran.</span><span class="en">The app locks again 30 seconds after you leave it and hides its content in screenshots.</span></p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>
+        <h3><span class="fr">Pas de compte</span><span class="en">No account</span></h3>
+        <p><span class="fr">Ni e-mail, ni mot de passe, ni publicité. Une sauvegarde en un fichier, que vous gardez où vous voulez.</span><span class="en">No email, no password, no ads. Backup is one file that you keep wherever you like.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- écrans : une liste à gauche, un grand téléphone à droite ---------- */
+.sec{padding:100px 0}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;margin-top:44px}
+.tabs{display:grid;gap:6px}
+.tabs button{display:grid;gap:3px;text-align:start;border:0;background:none;border-radius:22px;padding:16px 20px;min-height:56px;transition:background-color .3s}
+.tabs button b{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.tabs .d{font-size:15px;color:var(--soft);line-height:1.45}
+.tabs button:hover{background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--card)}
+.tabs button[aria-selected=true] b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 10px 2px 0;vertical-align:middle}
+.panel{position:relative;border-radius:40px;padding:44px 24px;display:grid;place-items:center;background:var(--pc,#ddf58b);transition:background-color .5s var(--out);overflow:hidden}
+.panel::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.35);top:-18%;right:-14%}
+.dev3{position:relative;width:min(262px,68vw);border-radius:48px;background:#0d0d0d;padding:9px;box-shadow:0 2px 0 1px #2b2b2b inset,0 40px 70px -28px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08)}
+.dev3::before,.dev3::after{content:"";position:absolute;right:-3px;width:3px;border-radius:0 2px 2px 0;background:#1d1d1d}
+.dev3::before{top:118px;height:62px}.dev3::after{top:196px;height:34px}
+.vp{position:relative;aspect-ratio:390/844;border-radius:39px;overflow:hidden;background:#111}
+.vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .45s var(--out),transform .6s var(--out)}
+.vp img.on{opacity:1;transform:none}
+.cap{display:none}
+@media(max-width:860px){
+  .show{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;order:-1}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;scroll-snap-align:start;border-radius:999px;padding:0 18px;min-height:44px;background:var(--card)}
+  .tabs button b{font-size:15px;white-space:nowrap}.tabs .d{display:none}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}.tabs button[aria-selected=true] b::before{display:none}
+  .panel{padding:36px 16px;border-radius:32px}
+  .cap{display:block;font-size:16px;color:var(--soft);margin:2px 4px 0;min-height:3em}}
+</style>
+<section class="sec" id="ecrans">
+  <div class="wrap">
+    <h2><span class="fr">Simple à lire, chaque jour.</span><span class="en">Easy to read, every day.</span></h2>
+    <p class="intro"><span class="fr">Les vrais écrans de l'appli, avec des chiffres d'exemple.</span><span class="en">The app's real screens, with sample numbers.</span></p>
+    <div class="show">
+      <div class="tabs" role="tablist" aria-label="Écrans de l'appli"><button role="tab" type="button" id="tb-0" aria-controls="sv" aria-selected="true" data-i="0" data-c="#ddf58b"><b><span class="fr">Accueil</span><span class="en">Home</span></b><span class="d"><span class="fr">Ce qu'il vous reste, et combien par jour.</span><span class="en">What's left, and how much per day.</span></span></button><button role="tab" type="button" id="tb-1" aria-controls="sv" aria-selected="false" data-i="1" data-c="#dcd6f7"><b><span class="fr">Analyse</span><span class="en">Insights</span></b><span class="d"><span class="fr">Êtes-vous dans le budget ? La réponse en clair, avec le rythme de vos dépenses.</span><span class="en">Are you within budget? The answer in plain words, with your spending pace.</span></span></button><button role="tab" type="button" id="tb-2" aria-controls="sv" aria-selected="false" data-i="2" data-c="#f9d0d9"><b><span class="fr">Scan de ticket</span><span class="en">Receipt scan</span></b><span class="d"><span class="fr">Le total, la date et le magasin sont remplis pour vous.</span><span class="en">Total, date and shop are filled in for you.</span></span></button><button role="tab" type="button" id="tb-3" aria-controls="sv" aria-selected="false" data-i="3" data-c="#d3e6f8"><b><span class="fr">Dépenses</span><span class="en">Expenses</span></b><span class="d"><span class="fr">Jour par jour. Glissez une dépense vers la gauche pour la supprimer.</span><span class="en">Day by day. Swipe an expense left to delete it.</span></span></button><button role="tab" type="button" id="tb-4" aria-controls="sv" aria-selected="false" data-i="4" data-c="#fff0a6"><b><span class="fr">6 mois</span><span class="en">6 months</span></b><span class="d"><span class="fr">Votre moyenne et chaque mois comparé, en un coup d'œil.</span><span class="en">Your average and every month compared, at a glance.</span></span></button><button role="tab" type="button" id="tb-5" aria-controls="sv" aria-selected="false" data-i="5" data-c="#2a2a2a"><b><span class="fr">Mode sombre</span><span class="en">Dark mode</span></b><span class="d"><span class="fr">Clair, sombre ou automatique. En français ou en anglais.</span><span class="en">Light, dark or automatic. In French or English.</span></span></button></div>
+      <div>
+        <div class="panel" id="panel">
+          <div class="dev3"><div class="vp" id="sv" role="tabpanel"><img src="img/home.webp" alt="Accueil : reste à dépenser" width="390" height="844" class="on"  data-i="0"><img src="img/stats.webp" alt="Analyse du mois" width="390" height="844" class="" loading="lazy" data-i="1"><img src="img/scan.webp" alt="Ticket scanné" width="390" height="844" class="" loading="lazy" data-i="2"><img src="img/depenses.webp" alt="Liste des dépenses" width="390" height="844" class="" loading="lazy" data-i="3"><img src="img/six-mois.webp" alt="Six derniers mois" width="390" height="844" class="" loading="lazy" data-i="4"><img src="img/home-dark.webp" alt="Mode sombre" width="390" height="844" class="" loading="lazy" data-i="5"></div></div>
+        </div>
+        <p class="cap" id="cap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- installer ---------- */
+.inst{background:var(--card);padding:100px 0}
+.ig{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;margin-top:44px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:0 0 26px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--yel);color:#0d0d0d;display:grid;place-items:center;font-weight:800;font-size:18px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:54px;bottom:6px;width:2px;background:var(--line)}
+.steps h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:10px 0 4px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
+.file{background:var(--bg);border-radius:28px;padding:24px}
+.file h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.file dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px}
+.file dt,.file dd{margin:0;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.file dt{color:var(--soft)}.file dd{font-weight:600;text-align:end;overflow-wrap:anywhere}
+.file code{font-size:12.5px;font-weight:500}
+.cp{border:0;background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:700;margin-top:6px}
+.upd{margin-top:16px;font-size:15px;color:var(--soft)}.upd b{color:var(--ink)}
+.file .dl{width:100%;justify-content:center;margin-top:18px}
+@media(max-width:860px){.ig{grid-template-columns:minmax(0,1fr);gap:28px}.inst,.sec{padding:72px 0}}
+</style>
+<section class="inst" id="installer">
+  <div class="wrap">
+    <h2 style="font-size:clamp(34px,4.4vw,52px);font-weight:900"><span class="fr">Installer en une minute.</span><span class="en">Install in a minute.</span></h2>
+    <p class="intro" style="color:var(--soft);font-size:18px;max-width:52ch;margin:18px 0 0"><span class="fr">Finora n'est pas sur le Play Store&nbsp;: vous installez directement le fichier APK.</span><span class="en">Finora isn't on the Play Store: you install the APK file directly.</span></p>
+    <div class="ig">
+      <ol class="steps">
+        <li><div><h3><span class="fr">Téléchargez Finora.apk</span><span class="en">Download Finora.apk</span></h3><p><span class="fr">Depuis Chrome sur votre téléphone. Attendez la fin du téléchargement&nbsp;: un fichier incomplet ne s'installe pas.</span><span class="en">From Chrome on your phone. Wait for the download to finish: an incomplete file won't install.</span></p></div></li>
+        <li><div><h3><span class="fr">Ouvrez le fichier</span><span class="en">Open the file</span></h3><p><span class="fr">Touchez la notification ou ouvrez-le depuis Fichiers → Téléchargements.</span><span class="en">Tap the notification, or open it from Files → Downloads.</span></p></div></li>
+        <li><div><h3><span class="fr">Autorisez cette fois</span><span class="en">Allow it this once</span></h3><p><span class="fr">Android demande d'autoriser Chrome à installer des applis&nbsp;: acceptez pour Chrome seulement. Si Play Protect avertit, touchez «&nbsp;Plus de détails&nbsp;» puis «&nbsp;Installer quand même&nbsp;».</span><span class="en">Android asks to let Chrome install apps: allow it for Chrome only. If Play Protect warns you, tap “More details” then “Install anyway”.</span></p></div></li>
+        <li><div><h3><span class="fr">Choisissez un code</span><span class="en">Choose a code</span></h3><p><span class="fr">4 chiffres pour protéger l'appli. L'empreinte peut aussi l'ouvrir.</span><span class="en">4 digits to protect the app. Your fingerprint can open it too.</span></p></div></li>
+      </ol>
+      <div class="file">
+        <h3><span class="fr">Le fichier</span><span class="en">The file</span></h3>
+        <dl>
+          <dt><span class="fr">Nom</span><span class="en">Name</span></dt><dd>Finora.apk</dd>
+          <dt>Version</dt><dd class="ver2">1.18</dd>
+          <dt><span class="fr">Taille</span><span class="en">Size</span></dt><dd class="size"><span class="fr">23 Mo</span><span class="en">23 MB</span></dd>
+          <dt>Android</dt><dd><span class="fr">8.0 ou plus</span><span class="en">8.0 or later</span></dd>
+          <dt><span class="fr">Paquet</span><span class="en">Package</span></dt><dd><code>tn.monbudget</code></dd>
+          <dt><span class="fr">Certificat</span><span class="en">Certificate</span></dt><dd><code id="fp">41:ED:C8:D1:83:55:88:A1:8C:A4:A0:D0:16:E6:AC:CA:0E:91:85:F5:15:83:EA:8E:A6:6C:57:36:40:F0:DB:63</code><br><button class="cp" type="button" id="cpfp"><span class="fr">Copier l'empreinte</span><span class="en">Copy fingerprint</span></button></dd>
+        </dl>
+        <p class="upd"><span class="fr"><b>Mise à jour&nbsp;:</b> téléchargez la nouvelle version et installez-la par-dessus. Vos dépenses restent.</span><span class="en"><b>Updating:</b> download the new version and install it over the old one. Your expenses stay.</span></p>
+        <a class="dl" href="https://github.com/youssefmabrouk123/finora/releases/latest/download/Finora.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke="#ddf58b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fr">Télécharger Finora.apk</span><span class="en">Download Finora.apk</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- questions ---------- */
+.faq details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 2px;font-weight:600;font-size:19px;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:36px;height:36px;border-radius:50%;background:var(--card);flex:none;display:grid;place-items:center;transition:transform .45s var(--spring),background-color .3s}
+.faq summary i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--lime);color:#0d0d0d}
+.faq details::details-content{height:0;overflow:clip;transition:height .4s var(--out),content-visibility .4s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq details p{margin:0;padding:0 2px 24px;color:var(--soft);max-width:64ch}
+</style>
+<section class="sec faq" id="questions">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="margin-bottom:28px"><span class="fr">Questions fréquentes</span><span class="en">Common questions</span></h2>
+    <div id="qs">
+      <details><summary><span><span class="fr">Pourquoi Android affiche un avertissement&nbsp;?</span><span class="en">Why does Android show a warning?</span></span><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary>
+        <p><span class="fr">Android prévient pour tout fichier APK qui ne vient pas du Play Store. Vérifiez que le paquet est bien <code>tn.monbudget</code>, puis autorisez l'installation pour votre navigateur seulement.</span><span class="en">Android warns about any APK that doesn't come from the Play Store. Check that the package is <code>tn.monbudget</code>, then allow installs for your browser only.</span></p></details>
+      <details><summary><span><span class="fr">L'installation dit «&nbsp;package non valide&nbsp;»</span><span class="en">The installer says “package appears to be invalid”</span></span><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary>
+        <p><span class="fr">Le fichier est presque toujours incomplet. Supprimez-le, retéléchargez-le avec Chrome, vérifiez qu'il fait environ 23 Mo, puis ouvrez-le depuis l'appli Fichiers.</span><span class="en">The file is almost always incomplete. Delete it, download it again with Chrome, check it's about 23 MB, then open it from the Files app.</span></p></details>
+      <details><summary><span><span class="fr">Je garde mes dépenses en mettant à jour&nbsp;?</span><span class="en">Do I keep my expenses when I update?</span></span><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary>
+        <p><span class="fr">Oui. Installez la nouvelle version par-dessus l'ancienne, sans désinstaller&nbsp;: tout reste sur le téléphone.</span><span class="en">Yes. Install the new version over the old one, without uninstalling: everything stays on the phone.</span></p></details>
+      <details><summary><span><span class="fr">Et si je change de téléphone&nbsp;?</span><span class="en">What if I change phones?</span></span><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary>
+        <p><span class="fr">Dans Réglages, touchez «&nbsp;Exporter mes données&nbsp;» et envoyez-vous le fichier. Sur le nouveau téléphone, touchez «&nbsp;Importer une sauvegarde&nbsp;».</span><span class="en">In Settings, tap “Export my data” and send yourself the file. On the new phone, tap “Import a backup”.</span></p></details>
+      <details><summary><span><span class="fr">Ça marche sur iPhone&nbsp;?</span><span class="en">Does it work on iPhone?</span></span><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary>
+        <p><span class="fr">Pas pour l'instant&nbsp;: Finora existe seulement pour Android 8 ou plus.</span><span class="en">Not yet: Finora is only for Android 8 or later.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--yel);color:#0d0d0d;padding:96px 0 0;text-align:center}
+.end h2{font-size:clamp(36px,5.4vw,64px);font-weight:900;max-width:16ch;margin:0 auto 30px}
+.end .meta{margin:14px 0 0}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:84px;padding:22px 0;border-top:1px solid rgba(0,0,0,.1);font-size:14px;color:#3a3a3a;text-align:start}
+.stk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:none;transform:translateY(150%);transition:transform .5s var(--out)}
+.stk.on{transform:none}
+.stk .dl{width:100%;justify-content:center;box-shadow:0 16px 36px -10px rgba(0,0,0,.5)}
+@media(max-width:860px){.stk{display:block}html.ios .stk{display:none}}
+#tst{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:min(440px,calc(100% - 24px));background:#0d0d0d;color:#fff;border-radius:22px;padding:16px 16px 16px 18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translate(-50%,30px);transition:opacity .25s,transform .5s var(--spring),visibility 0s .5s}
+#tst.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .5s var(--spring),visibility 0s}
+#tst b{display:block;font-size:16px;margin-bottom:2px}#tst p{margin:0;font-size:14px;color:#cfcfcf;line-height:1.45}#tst a{color:var(--lime)}
+#tst button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;min-width:44px;min-height:44px;border-radius:50%;flex:none}
+</style>
+<section class="end">
+  <div class="wrap">
+    <h2><span class="fr">Sachez chaque jour où vous en êtes.</span><span class="en">Know where you stand, every day.</span></h2>
+    <a class="dl" href="https://github.com/youssefmabrouk123/finora/releases/latest/download/Finora.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ddf58b" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.2c-1.77 0-3.43.37-4.91.95L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48C3.2 11.2 1.03 14.39.7 18h22.6c-.33-3.61-2.5-6.8-5.7-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="fr">Télécharger Finora</span><span class="en">Download Finora</span></a>
+    <p class="meta"><span class="fr">Gratuit · Android 8 ou plus · </span><span class="en">Free · Android 8 or later · </span><span class="ver">v1.18 · 23 Mo</span></p>
+    <footer><span>© 2026 Finora</span><span><span class="fr">Captures d'écran avec des chiffres d'exemple.</span><span class="en">Screenshots show sample numbers.</span></span></footer>
+  </div>
+</section>
+
+<div class="stk" id="stk"><a class="dl" href="https://github.com/youssefmabrouk123/finora/releases/latest/download/Finora.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ddf58b" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.2c-1.77 0-3.43.37-4.91.95L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48C3.2 11.2 1.03 14.39.7 18h22.6c-.33-3.61-2.5-6.8-5.7-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="fr">Télécharger Finora</span><span class="en">Download Finora</span></a></div>
+<div id="tst" role="status" aria-live="polite"><div><b class="fr">Le téléchargement commence</b><b class="en">Your download is starting</b>
+  <p><span class="fr">Quand il est fini, ouvrez Finora.apk depuis la notification ou Fichiers → Téléchargements. <a href="#installer" data-x>Voir les étapes</a></span><span class="en">When it's done, open Finora.apk from the notification or Files → Downloads. <a href="#installer" data-x>See the steps</a></span></p></div>
+  <button type="button" data-x aria-label="OK">×</button></div>
+
+<script>
+{
+const h=document.documentElement,$=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// langue
+let lang="fr";try{lang=localStorage.getItem("finora.site.lang")||(/^en/i.test(navigator.language)?"en":"fr")}catch(e){}
+const setLang=x=>{lang=x;h.lang=x;$("lg").textContent=x==="fr"?"EN":"FR";try{localStorage.setItem("finora.site.lang",x)}catch(e){}draw()};
+$("lg").onclick=()=>setLang(lang==="fr"?"en":"fr");
+
+// démo : même calcul que l'appli (reste = revenu − charges fixes − épargne − déjà dépensé)
+const SPENT=320,MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const n0=v=>Math.round(v).toLocaleString(lang==="fr"?"fr-FR":"en-US").replace(/\u202f|\u00a0/g," ");
+const big=v=>{const a=Math.abs(v),i=Math.floor(a),d=Math.round((a-i)*1000);return `${n0(i)}<small>${d?(lang==="fr"?",":".")+String(d).padStart(3,"0"):""} DT</small>`};
+let shown=0,raf=0;
+function draw(){
+  const inc=+$("v-inc").value,fix=+$("v-fix").value,sav=+$("v-sav").value,avail=inc-fix-sav,left=avail-SPENT;
+  const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),dl=dim-now.getDate()+1,fr=lang==="fr";
+  $("o-inc").textContent=n0(inc)+" DT";$("o-fix").textContent=n0(fix)+" DT";$("o-sav").textContent=n0(sav)+" DT";
+  const m=(fr?MOIS:MONTHS)[now.getMonth()];$("d-month").textContent=m[0].toUpperCase()+m.slice(1)+" "+now.getFullYear();
+  const over=left<0;$("d-lab").textContent=over?(fr?"Dépassement":"Over budget by"):(fr?"Reste à dépenser":"Left to spend");
+  $("d-big").classList.toggle("neg",over);$("d-track").classList.toggle("neg",over);
+  $("d-sub").textContent=fr?`sur ${n0(Math.max(0,avail))} DT pour les dépenses courantes`:`of ${n0(Math.max(0,avail))} DT for everyday spending`;
+  const pct=avail>0?Math.min(1,SPENT/avail):1;$("d-bar").style.transform=`scaleX(${pct.toFixed(3)})`;
+  $("d-day").textContent=over?(fr?"Réduisez vos dépenses":"Cut back a little"):(fr?`≈ ${n0(Math.floor(left/dl))} DT par jour pendant ${dl} j`:`≈ ${n0(Math.floor(left/dl))} DT a day for ${dl} days`);
+  $("d-pct").textContent=avail>0?(fr?`${Math.round(pct*100)} % utilisé`:`${Math.round(pct*100)}% used`):"";
+  $("d-goal").textContent=fr?`${n0(sav)} DT / mois`:`${n0(sav)} DT / month`;
+  $("d-spent").textContent=n0(SPENT+fix)+" DT";$("d-spentl").textContent=fr?`dépensé, soit ${Math.round((SPENT+fix)/inc*100)} % du revenu`:`spent, ${Math.round((SPENT+fix)/inc*100)}% of income`;
+  $("d-save").textContent=n0(Math.max(0,sav))+" DT";
+  // le grand nombre défile jusqu'à sa nouvelle valeur
+  cancelAnimationFrame(raf);const from=shown,to=left,t0=performance.now(),D=calm?0:450;
+  const step=t=>{const k=D?Math.min(1,(t-t0)/D):1,e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$("d-big").innerHTML=big(k<1?shown:to);if(k<1)raf=requestAnimationFrame(step);else shown=to};
+  raf=requestAnimationFrame(step);
+}
+["v-inc","v-fix","v-sav"].forEach(id=>$(id).addEventListener("input",draw));
+setLang(lang);
+
+// démo de scan : le trait lit le ticket, puis les champs se remplissent un à un
+const stage=$("stage"),flds=[...stage.querySelectorAll(".fld")];let timers=[];
+function scan(){timers.forEach(clearTimeout);timers=[];flds.forEach(f=>f.classList.remove("on"));stage.classList.remove("run");void stage.offsetWidth;stage.classList.add("run");
+  flds.forEach((f,i)=>timers.push(setTimeout(()=>f.classList.add("on"),calm?0:900+i*260)))}
+$("again").onclick=scan;
+if("IntersectionObserver" in window){const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){scan();o.disconnect()}},{threshold:.35});o.observe(stage)}else flds.forEach(f=>f.classList.add("on"));
+
+// écrans : un onglet choisi = un écran dans le grand téléphone
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')],shots=[...document.querySelectorAll('#sv img')];let cur=0;
+function pick(i,focus){cur=(i+tabs.length)%tabs.length;
+  tabs.forEach((t,j)=>{t.setAttribute("aria-selected",j===cur);t.tabIndex=j===cur?0:-1});shots.forEach((m,j)=>m.classList.toggle("on",j===cur));
+  $("panel").style.setProperty("--pc",tabs[cur].dataset.c);$("cap").innerHTML=tabs[cur].querySelector(".d").innerHTML;
+  if(focus)tabs[cur].focus();if(matchMedia("(max-width:860px)").matches)tabs[cur].scrollIntoView({inline:"nearest",block:"nearest",behavior:calm?"auto":"smooth"})}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();pick(cur+1,true)}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();pick(cur-1,true)}})});
+// glisser sur le téléphone pour changer d'écran
+let sx=null;$("sv").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("sv").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)pick(cur+(dx<0?1:-1))});
+// charger les autres écrans en avance, pour un changement sans attente
+addEventListener("load",()=>shots.forEach(m=>m.loading="eager"));
+pick(0);
+
+// selon l'appareil
+const ua=navigator.userAgent,dev=$("dev");
+if(/android/i.test(ua)){dev.innerHTML='<i style="background:var(--lime)">✓</i><span class="fr">Votre téléphone Android est compatible</span><span class="en">Your Android phone is supported</span>';dev.hidden=false}
+else if(/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)){h.classList.add("ios");dev.innerHTML='<i style="background:var(--pink)">!</i><span class="fr">Finora est pour Android : pas encore sur iPhone</span><span class="en">Finora is for Android: not on iPhone yet</span>';dev.hidden=false}
+
+// bouton du bas sur téléphone : après le grand bouton, jusqu'au bouton de la fin
+if("IntersectionObserver" in window){let past=false,end=false;const sync=()=>$("stk").classList.toggle("on",past&&!end);
+  new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;sync()}).observe(document.querySelector(".hero .dl"));
+  new IntersectionObserver(([e])=>{end=e.isIntersecting;sync()}).observe(document.querySelector(".end .dl"))}
+
+// après un clic sur Télécharger : ce qu'il faut faire ensuite
+let tt;document.querySelectorAll("a.dl").forEach(a=>a.addEventListener("click",()=>{$("tst").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("tst").classList.remove("on"),10000)}));
+$("tst").addEventListener("click",e=>{if(e.target.closest("[data-x]"))$("tst").classList.remove("on")});
+
+// copier l'empreinte du certificat
+$("cpfp").onclick=async()=>{const b=$("cpfp");try{await navigator.clipboard.writeText($("fp").textContent);b.querySelector(".fr").textContent="Copiée";b.querySelector(".en").textContent="Copied"}catch(e){getSelection().selectAllChildren($("fp"))}};
+
+// questions : une seule ouverte à la fois
+$("qs").addEventListener("toggle",e=>{if(e.target.open)$("qs").querySelectorAll("details[open]").forEach(d=>d!==e.target&&(d.open=false))},true);
+
+// version et taille réelles du dernier APK, quand GitHub répond
+fetch("https://api.github.com/repos/youssefmabrouk123/finora/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const a=(d.assets||[]).find(x=>x.name==="Finora.apk");if(!a)return;const v=String(d.tag_name||"").replace(/^v/,""),mo=Math.round(a.size/1048576);
+  document.querySelectorAll(".ver").forEach(e=>e.textContent=`v${v} · ${mo} ${lang==="fr"?"Mo":"MB"}`);
+  document.querySelectorAll(".ver2").forEach(e=>e.textContent=v);
+  document.querySelectorAll(".size").forEach(e=>e.innerHTML=`<span class="fr">${mo} Mo</span><span class="en">${mo} MB</span>`)}).catch(()=>{});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
